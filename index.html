@@ -91,6 +91,12 @@ ol.tl small{display:block;color:var(--mu);font-weight:400}
 .ct a .ic{width:1em;height:1em}
 .chk{display:flex;align-items:center;gap:10px;margin:14px 0 0;color:var(--tx);font-size:15px;cursor:pointer}
 .chk input{width:22px;height:22px;min-height:22px;padding:0;flex:none;accent-color:var(--c1)}
+.stabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--ln);border-radius:16px;background:var(--gl);backdrop-filter:blur(12px);margin-bottom:14px}
+.stabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:linear-gradient(135deg,rgba(34,211,238,.24),rgba(79,140,255,.24));border:1px solid var(--c1);box-shadow:0 0 18px -4px var(--c1),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.stabs.lst i{transform:translateX(100%)}
+.stabs button{position:relative;background:none;border:0;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px;color:var(--mu);transition:color .25s;padding:10px 6px}
+.stabs button.on{color:var(--tx);font-weight:600}.stabs button.on .ic{color:var(--c1)}
+.cnt{margin-left:7px;min-width:22px;padding:0 7px;border-radius:99px;background:var(--c1);color:var(--bg);font-size:12px;font-weight:700;line-height:20px;text-align:center}
 .who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mu);margin-bottom:14px}
 .who button{min-height:36px;padding:6px 12px}
 .hide{display:none!important}
@@ -123,6 +129,8 @@ ol.tl small{display:block;color:var(--mu);font-weight:400}
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
 <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2z"/><path d="M13 9h5l3 3v4h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
 </defs></svg>
 <main>
@@ -183,7 +191,10 @@ ol.tl small{display:block;color:var(--mu);font-weight:400}
 <div id="adMain" class="hide">
 <div class="who"><span id="who"></span><button onclick="logout()" data-i="signout"></button></div>
 <div class="card"><form class="search" onsubmit="event.preventDefault();saveName()"><input id="un" maxlength="20" data-ph="uname" data-al="uname" autocomplete="nickname"><button class="pri" type="submit" data-i="save"></button></form><div class="hint" data-i="unameHint"></div></div>
-<div class="card"><h2 data-i="add"></h2>
+<div class="stabs" id="stabs" role="tablist"><i></i>
+<button id="sbAdd" class="on" role="tab" aria-selected="true" onclick="subTab('add')"><svg class="ic"><use href="#i-plus"/></svg><span data-i="add"></span></button>
+<button id="sbList" role="tab" aria-selected="false" onclick="subTab('list')"><svg class="ic"><use href="#i-list"/></svg><span data-i="all"></span><b id="cnt" class="cnt">0</b></button></div>
+<div class="card pane" id="sAdd">
 <form onsubmit="event.preventDefault();add()">
 <div class="row"><div><label for="dir" data-i="route"></label><select id="dir"><option value="PKT-BKK" data-i="d1"></option><option value="BKK-PKT" data-i="d2"></option></select></div>
 <div><label for="typ" data-i="type"></label><select id="typ"><option value="normal" data-i="n"></option><option value="chilled" data-i="cf"></option></select></div></div>
@@ -192,7 +203,7 @@ ol.tl small{display:block;color:var(--mu);font-weight:400}
 <div class="row"><div><label for="desc" data-i="item"></label><input id="desc" required></div><div><label for="wt" data-i="wt"></label><input id="wt" type="number" min="0.1" step="0.1"></div></div>
 <div style="margin-top:14px"><button class="pri" type="submit" style="width:100%" data-i="create"></button></div></form>
 <div id="made" class="hint"></div></div>
-<div class="card"><h2 data-i="all"></h2><div class="search"><input id="flt" data-ph="flt" oninput="render()" data-al="flt"><button type="button" onclick="scan('adm')"><svg class="ic"><use href="#i-scan"/></svg><span data-i="sc"></span></button></div><div id="list" style="margin-top:8px"></div>
+<div class="card hide" id="sList"><div class="search"><input id="flt" data-ph="flt" oninput="render()" data-al="flt"><button type="button" onclick="scan('adm')"><svg class="ic"><use href="#i-scan"/></svg><span data-i="sc"></span></button></div><div id="list" style="margin-top:8px"></div>
 <div class="acts" style="margin-top:10px"><button id="bDemo" onclick="conf('demo',resetDemo)"></button><button id="bClr" onclick="conf('clr',clearAll)"></button></div></div>
 </div>
 </section>
@@ -264,6 +275,7 @@ lgUpdate();$("adLogin").classList.toggle("hide",!!user);$("adMain").classList.to
 function setLang(l){closeLg();L=l;try{localStorage.setItem("pmk-lang",l)}catch(e){}apply();render();if(curP)renderResult();if(lblP)showQR(lblP)}
 function conf(k,fn){clearTimeout(pend.t);if(pend.k===k){pend.k=null;apply();render();fn();return}pend.k=k;pend.t=setTimeout(function(){pend.k=null;apply();render()},3000);toast(t("again"));apply();render()}
 function tab(x){var c=x==="cus";$("cus").className=c?"pane":"hide";$("adm").className=c?"hide":"pane";$("tCus").className=c?"on":"";$("tAdm").className=c?"":"on";$("tabs").className=c?"tabs":"tabs adm";if(!c)render()}
+function subTab(x){var a=x==="add";$("sAdd").className=a?"card pane":"card hide";$("sList").className=a?"card hide":"card pane";$("sbAdd").className=a?"on":"";$("sbList").className=a?"":"on";$("sbAdd").setAttribute("aria-selected",String(a));$("sbList").setAttribute("aria-selected",String(!a));$("stabs").className=a?"stabs":"stabs lst"}
 function closeLbl(){$("lbl").className="";lblP=null}
 function go(){closeScan();closeLbl();$("lb").className="";tab("cus");if(unsubOne){unsubOne();unsubOne=null}curP=null;$("res").innerHTML="";$("err").textContent="";$("q").value="";window.scrollTo({top:0,behavior:"smooth"})}
 document.addEventListener("pointerdown",function(e){var b=e.target.closest("button");if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement("span");
@@ -306,7 +318,7 @@ async function delPhoto(id){try{await updateDoc(doc(db,"parcels",id),{photo:dele
 function delP(id){conf("d"+id,async function(){try{await deleteDoc(doc(db,"parcels",id));toast(t("deleted")+id)}catch(e){fail(e)}})}
 async function resetDemo(){try{var b=writeBatch(db);data.forEach(function(p){b.delete(doc(db,"parcels",p.id))});seed().forEach(function(s){var i=s.id;delete s.id;b.set(doc(db,"parcels",i),s)});await b.commit();$("made").textContent="";toast(t("resetOk"))}catch(e){fail(e)}}
 async function clearAll(){try{var b=writeBatch(db);data.forEach(function(p){b.delete(doc(db,"parcels",p.id))});await b.commit();$("made").textContent="";toast(t("clearOk"))}catch(e){fail(e)}}
-function render(){var fq=($("flt").value||"").trim().toUpperCase(),S=t("steps"),rows=data.filter(function(p){return !fq||(p.id+p.snd+p.rcv+p.sp+p.rp).toUpperCase().indexOf(fq)>=0});
+function render(){$("cnt").textContent=data.length;var fq=($("flt").value||"").trim().toUpperCase(),S=t("steps"),rows=data.filter(function(p){return !fq||(p.id+p.snd+p.rcv+p.sp+p.rp).toUpperCase().indexOf(fq)>=0});
 $("list").innerHTML=rows.length?rows.map(function(p){var d=cities(p),dp=pend.k==="d"+p.id;
 return'<div class="item"><b>'+esc(p.id)+' <span class="chip t-'+p.typ+'">'+t(TK[p.typ])+"</span></b>"
 +"<small>"+d[0]+" → "+d[1]+" · "+esc(p.desc)+(p.wt?" · "+p.wt+" "+t("kg"):"")+"</small>"
@@ -342,7 +354,7 @@ var k=Math.min(1,1000/Math.max(im.width,im.height));cv.width=im.width*k;cv.heigh
 var r=jsQR(x.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);if(r&&r.data)got(r.data);else msg.textContent=t("noread")};
 im.onerror=function(){msg.textContent=t("noimg")};im.src=rd.result};rd.readAsDataURL(f);e.target.value=""});
 
-Object.assign(window,{saveName,toggleLg,go,conf,resetDemo,clearAll,setLang,tab,look,scan,closeScan,add,saveQR,advance,pick,delPhoto,delP,showQR,render,closeLbl,login,logout,zoom});
+Object.assign(window,{subTab,saveName,toggleLg,go,conf,resetDemo,clearAll,setLang,tab,look,scan,closeScan,add,saveQR,advance,pick,delPhoto,delP,showQR,render,closeLbl,login,logout,zoom});
 try{var re=localStorage.getItem("pmk-email");if(re)$("em").value=re;if(localStorage.getItem("pmk-rem")==="0")$("rem").checked=false}catch(e){}
 apply();render();
 </script>
