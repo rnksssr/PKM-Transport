@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ภูเก็ตมั่นคงขนส่ง</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f1f6fa;--bg2:#dbe9f3;--gl:rgba(255,255,255,.75);--ln:rgba(15,40,70,.14);--tx:#0c1d2e;--mu:#5a6f82;--c1:#0891b2;--c2:#2563eb;--ice:#2563eb;--fr:#12975a;--nm:#64748b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060e1a;--bg2:#0b2238;--gl:rgba(18,36,58,.72);--ln:rgba(120,190,240,.2);--tx:#e8f3fb;--mu:#8ba5ba;--c1:#22d3ee;--c2:#4f8cff;--ice:#7db4ff;--fr:#4ade80;--nm:#a3b4c2}}
+:root[data-theme="dark"]{--bg:#060e1a;--bg2:#0b2238;--gl:rgba(18,36,58,.72);--ln:rgba(120,190,240,.2);--tx:#e8f3fb;--mu:#8ba5ba;--c1:#22d3ee;--c2:#4f8cff;--ice:#7db4ff;--fr:#4ade80;--nm:#a3b4c2}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:var(--tx);font:16px/1.55 Prompt,"Noto Sans Thai","Noto Sans SC",system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,var(--bg2),transparent 70%),var(--bg);background-attachment:fixed;min-height:100vh}
+main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+header svg{width:58px;height:58px;flex:none;filter:drop-shadow(0 4px 14px rgba(34,211,238,.35))}
+.brand{font-size:21px;font-weight:700;line-height:1.2;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-size:15px;color:var(--mu);font-weight:500}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar>button{min-height:40px;padding:8px 12px;font-size:14px}
+.lg{margin-left:auto;width:auto;min-height:40px;padding:8px 10px;font-size:14px;cursor:pointer}.lg option{background:var(--bg);color:var(--tx)}
+
+
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border:1px solid var(--ln);border-radius:14px;background:var(--gl);backdrop-filter:blur(12px);margin-bottom:16px}
+.tabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c2));transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.tabs.adm i{transform:translateX(100%)}
+.tabs button{position:relative;background:none;border:0;font-weight:500;color:var(--mu);transition:color .25s}
+.tabs button.on{color:#fff}
+button,input,select{font:inherit;color:inherit}
+button{border:1px solid var(--ln);background:var(--gl);padding:10px 14px;border-radius:10px;cursor:pointer;min-height:44px;position:relative;overflow:hidden;transition:transform .12s,box-shadow .2s}
+button:active{transform:scale(.95)}
+button.pri{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border:0;font-weight:600;box-shadow:0 6px 18px -6px var(--c2)}
+button.dg{background:#dc2626;color:#fff;border:0;font-weight:600}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .6s ease-out;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--gl);min-height:44px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(34,211,238,.2);outline:0}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+.card{background:var(--gl);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:14px;backdrop-filter:blur(12px)}
+h2{font-size:17px;margin:0 0 10px}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.search{display:flex;gap:8px}.search input{flex:1}
+.hint{font-size:13px;color:var(--mu);margin-top:8px}
+.chip{display:inline-block;padding:1px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.t-frozen{color:var(--ice)}.t-chilled{color:var(--fr)}.t-normal{color:var(--nm)}
+.pane{animation:in .4s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.route{position:relative;height:54px;margin:16px 8px 6px}
+.route .line{position:absolute;left:0;right:0;top:36px;height:4px;background:var(--ln);border-radius:2px}
+.route .fill{position:absolute;left:0;top:36px;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:2px;box-shadow:0 0 12px var(--c1);animation:grow 1.2s ease both}
+.route .truck{position:absolute;top:6px;font-size:26px;transform:translateX(-50%);animation:slide 1.2s ease both}
+@keyframes grow{from{width:0}}@keyframes slide{from{left:0}}
+.ends{display:flex;justify-content:space-between;font-weight:500;font-size:14px}
+ol.tl{list-style:none;margin:14px 0 0;padding:0}
+ol.tl li{position:relative;padding:0 0 14px 28px;color:var(--mu)}
+ol.tl li:before{content:"";position:absolute;left:2px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--ln)}
+ol.tl li:after{content:"";position:absolute;left:8px;top:20px;bottom:-4px;width:2px;background:var(--ln)}
+ol.tl li:last-child:after{display:none}
+ol.tl li.done{color:var(--tx)}ol.tl li.done:before{background:var(--c1)}
+ol.tl li.cur{font-weight:600}ol.tl li.cur:before{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 var(--c1)}70%{box-shadow:0 0 0 9px transparent}}
+ol.tl small{display:block;color:var(--mu);font-weight:400}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ct div{border:1px solid var(--ln);border-radius:12px;padding:10px;font-size:14px;min-width:0}
+.ct small{color:var(--mu);display:block}.ct a{color:var(--c1);font-weight:600;text-decoration:none;display:inline-block;padding:4px 0}
+.kv{font-size:14px;margin:12px 0 0;color:var(--mu)}.kv b{color:var(--tx);font-weight:500}
+.proof{margin-top:12px}.proof img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;border:1px solid var(--ln);cursor:zoom-in}
+.item{padding:12px 0;border-top:1px solid var(--ln)}.item:first-child{border-top:0}
+.item small{display:block;color:var(--mu);font-size:13px}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.acts button{flex:1 1 auto;font-size:14px}
+.err{color:#ef4444;font-size:14px;margin-top:8px}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em;margin-right:.4em}
+.route .truck .ic{width:30px;height:30px;margin:0;color:var(--c1);vertical-align:top}
+.ct a .ic{width:1em;height:1em}
+.hide{display:none}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:11;padding:12px}
+#lb.on{display:flex;animation:in .25s}#lb img{max-width:100%;max-height:100%;border-radius:10px}
+#sc,#lbl{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:9;padding:12px;overflow:auto}
+#sc.on,#lbl.on{display:flex;animation:in .25s}
+.mb{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:16px;width:100%;max-width:360px}
+#sv{width:100%;border-radius:12px;background:#000;aspect-ratio:1;object-fit:cover}
+.lab{background:#fff;color:#0c1d2e;border-radius:12px;padding:14px;text-align:center}
+.lab #qrbox{display:inline-block;padding:6px;background:#fff}
+.lab .pid{font-size:24px;font-weight:700;letter-spacing:1px}
+.lab small{display:block;color:#445}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;padding:10px 18px;border-radius:99px;opacity:0;transition:.35s;z-index:10;font-size:14px;max-width:90%;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media print{main,#lb,#toast,#sc{display:none!important}#lbl{position:static;background:#fff;display:block!important;padding:0}.mb{border:0;background:#fff;max-width:none}.acts{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></symbol>
+<symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/><path d="M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M4 12h16"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h3v3h-3zM19 14v1M14 19h1M18 18h2v2h-2z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2z"/><path d="M13 9h5l3 3v4h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+</defs></svg>
+<main>
+<header>
+<svg viewBox="0 0 64 64" role="img" aria-label="logo">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+<path d="M32 3 58 12v20c0 15-11 25-26 29C17 57 6 47 6 32V12z" fill="url(#g)"/>
+<path d="M32 8 53 15v17c0 12-9 21-21 24" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="13" y="25" width="20" height="14" rx="2" fill="#fff"/>
+<path d="M33 29h8l5 5v5H33z" fill="#fff"/><path d="M38 31.5h2.5l2.5 2.5h-5z" fill="#2563eb"/>
+<circle cx="21" cy="41" r="4" fill="#0c2a4a" stroke="#fff" stroke-width="2"/><circle cx="40" cy="41" r="4" fill="#0c2a4a" stroke="#fff" stroke-width="2"/>
+<path d="M18 31h10M18 34h7" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M12 48c6 3 14 3 20 0s14-3 20 0" fill="none" stroke="#f5b82e" stroke-width="2.4" stroke-linecap="round"/>
+</svg>
+<div><div class="brand" data-i="brand"></div><div class="tag" data-i="rt"></div></div>
+</header>
+
+<div class="bar">
+<button onclick="go()"><svg class="ic"><use href="#i-home"/></svg><span data-i="home"></span></button>
+<button id="bRst" onclick="conf('hdr',resetDemo)"></button>
+<select id="lang" class="lg" onchange="setLang(this.value)" aria-label="Language"><option value="th">ไทย</option><option value="en">English</option><option value="zh">中文</option></select>
+</div>
+
+<div class="tabs" id="tabs" role="tablist"><i></i>
+<button id="tCus" class="on" onclick="tab('cus')" data-i="tc"></button>
+<button id="tAdm" onclick="tab('adm')" data-i="ta"></button></div>
+
+<section id="cus" class="pane">
+<div class="card"><h2 data-i="h1"></h2>
+<form class="search" onsubmit="event.preventDefault();look()">
+<input id="q" data-ph="ph" autocomplete="off" data-al="h1">
+<button class="pri" type="submit" data-i="go"></button><button type="button" onclick="scan('cus')"><svg class="ic"><use href="#i-scan"/></svg><span data-i="sc"></span></button></form>
+<div class="hint" data-i="try"></div>
+<div id="err" class="err"></div></div>
+<div id="res"></div></section>
+
+<section id="adm" class="hide">
+<div class="card"><h2 data-i="add"></h2>
+<form onsubmit="event.preventDefault();add()">
+<div class="row"><div><label for="dir" data-i="route"></label><select id="dir"><option value="PKT-BKK" data-i="d1"></option><option value="BKK-PKT" data-i="d2"></option></select></div>
+<div><label for="typ" data-i="type"></label><select id="typ"><option value="normal" data-i="n"></option><option value="chilled" data-i="cf"></option><option value="frozen" data-i="ff"></option></select></div></div>
+<div class="row"><div><label for="snd" data-i="sn"></label><input id="snd" required></div><div><label for="sp" data-i="sp"></label><input id="sp" type="tel" inputmode="tel"></div></div>
+<div class="row"><div><label for="rcv" data-i="rn"></label><input id="rcv" required></div><div><label for="rp" data-i="rpn"></label><input id="rp" type="tel" inputmode="tel"></div></div>
+<div class="row"><div><label for="desc" data-i="item"></label><input id="desc" required></div><div><label for="wt" data-i="wt"></label><input id="wt" type="number" min="0.1" step="0.1"></div></div>
+<div style="margin-top:14px"><button class="pri" type="submit" style="width:100%" data-i="create"></button></div></form>
+<div id="made" class="hint"></div></div>
+<div class="card"><h2 data-i="all"></h2><div class="search"><input id="flt" data-ph="flt" oninput="render()" data-al="flt"><button type="button" onclick="scan('adm')"><svg class="ic"><use href="#i-scan"/></svg><span data-i="sc"></span></button></div><div id="list" style="margin-top:8px"></div>
+<div class="acts" style="margin-top:10px"><button id="bDemo" onclick="conf('demo',resetDemo)"></button><button id="bClr" onclick="conf('clr',clearAll)"></button></div></div>
+</section>
+</main>
+<input id="file" type="file" accept="image/*" class="hide">
+<div id="lb" onclick="this.className=''"><img alt=""></div>
+<div id="sc"><div class="mb"><h2 data-i="scanT"></h2><video id="sv" playsinline muted></video><div id="scm" class="hint"></div><div class="acts"><button onclick="document.getElementById('sf').click()"><svg class="ic"><use href="#i-image"/></svg><span data-i="pick"></span></button><button onclick="closeScan()" data-i="close"></button></div></div></div>
+<input id="sf" type="file" accept="image/*" class="hide">
+<div id="lbl"><div class="mb"><div class="lab" id="labc"></div><div class="acts"><button class="pri" onclick="saveQR()"><svg class="ic"><use href="#i-save"/></svg><span data-i="saveq"></span></button><button class="pri" onclick="window.print()"><svg class="ic"><use href="#i-print"/></svg><span data-i="print"></span></button><button onclick="document.getElementById('lbl').className='';lblId=null" data-i="close"></button></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+var T={
+th:{brand:"ภูเก็ตมั่นคงขนส่ง",rt:"บริการรับ-ส่งสินค้า กรุงเทพ ⇄ ภูเก็ต",pk:"ภูเก็ต",bk:"กรุงเทพ",home:"หน้าแรก",reset:"🔄 รีเซ็ตข้อมูล",again:"กดอีกครั้งเพื่อยืนยัน",confirm:"ยืนยัน?",tc:"เช็คสถานะพัสดุ",ta:"จัดการพัสดุ",h1:"กรอกเลขพัสดุ",ph:"เช่น PK240001",go:"ค้นหา",sc:"สแกน",try:"ลองเลข: PK240001 (แช่แข็ง), PK240002 (ของสด), PK240003 (ส่งมอบแล้ว)",add:"เพิ่มพัสดุใหม่",route:"เส้นทาง",d1:"ภูเก็ต → กรุงเทพ",d2:"กรุงเทพ → ภูเก็ต",type:"ประเภทสินค้า",n:"ทั่วไป",c:"ของสด",f:"แช่แข็ง",cf:"ของสด 0–4°C",ff:"แช่แข็ง ต่ำกว่า -18°C",sn:"ชื่อผู้ส่ง",sp:"เบอร์ผู้ส่ง (ไม่บังคับ)",rn:"ชื่อผู้รับ",rpn:"เบอร์ผู้รับ (ไม่บังคับ)",item:"รายการสินค้า",wt:"น้ำหนัก (กก.) (ไม่บังคับ)",kg:"กก.",create:"สร้างพัสดุและออกเลขติดตาม",all:"พัสดุทั้งหมด",flt:"ค้นหาชื่อ/เบอร์/เลขพัสดุ",demo:"🔄 ข้อมูลตัวอย่าง",clear:"🗑 ล้างข้อมูลทั้งหมด",empty:"ยังไม่มีพัสดุ",attach:"🖼 แนบรูปหลักฐาน (คลัง/ถ่าย)",chg:"🖼 เปลี่ยนรูป (คลัง/ถ่าย)",delph:"ลบรูป",delp:"🗑 ลบพัสดุ",sender:"ผู้ส่ง",receiver:"ผู้รับ",status:"สถานะ",proof:"รูปหลักฐานการส่งมอบ",cold:"รถควบคุมอุณหภูมิ: ",nf:"ไม่พบเลขพัสดุ ",nf2:" กรุณาตรวจสอบเลขอีกครั้ง",need:"กรุณากรอกเลขพัสดุ",made:"สร้างแล้ว เลขติดตาม: ",made2:" ส่งเลขนี้ให้ลูกค้าได้เลย",created:"สร้างพัสดุ ",needph:"กรุณาแนบรูปหลักฐานก่อนส่งมอบ",upd:"อัปเดต: ",photoOk:"แนบรูปหลักฐานแล้ว",photoFull:"พื้นที่เก็บรูปเต็ม ลองลบรูปเก่าก่อน",photoDel:"ลบรูปแล้ว",deleted:"ลบพัสดุแล้ว: ",resetOk:"รีเซ็ตเป็นข้อมูลตัวอย่างแล้ว",clearOk:"ล้างข้อมูลทั้งหมดแล้ว",scanT:"สแกน QR พัสดุ",pick:"🖼 เลือกรูป QR จากคลัง / ถ่ายรูป",close:"ปิด",print:"พิมพ์ป้าย",saveq:"💾 บันทึก QR",saved:"บันทึก QR แล้ว",hold:"กดค้างที่รูปเพื่อบันทึกลงเครื่อง",aim:"หันกล้องไปที่ QR บนป้ายพัสดุ",nocam:"เปิดกล้องสดไม่ได้ในหน้านี้ กดปุ่มด้านล่างเพื่อเลือกรูป QR จากคลังหรือถ่ายรูปแทน",notq:"QR นี้ไม่ใช่เลขพัสดุของบริษัท",found:"พบพัสดุ ",nolib:"ตัวอ่าน QR โหลดไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า",noread:"อ่าน QR จากรูปไม่ได้ ลองถ่ายใหม่ให้ใกล้และชัดขึ้น",noimg:"เปิดรูปนี้ไม่ได้ ลองเลือกรูปแบบ JPG หรือ PNG",rl:"ผู้รับ: ",steps:["รับของแล้ว","ถึงศูนย์คัดแยกต้นทาง","ขึ้นรถและออกเดินทาง","ถึงศูนย์ปลายทาง","ส่งมอบสำเร็จ"]},
+en:{brand:"Phuket Secure Transport",rt:"Cargo pickup & delivery · Bangkok ⇄ Phuket",pk:"Phuket",bk:"Bangkok",home:"Home",reset:"🔄 Reset data",again:"Tap again to confirm",confirm:"Confirm?",tc:"Track parcel",ta:"Manage parcels",h1:"Enter tracking number",ph:"e.g. PK240001",go:"Search",sc:"Scan",try:"Try: PK240001 (frozen), PK240002 (fresh), PK240003 (delivered)",add:"Add new parcel",route:"Route",d1:"Phuket → Bangkok",d2:"Bangkok → Phuket",type:"Cargo type",n:"General",c:"Fresh",f:"Frozen",cf:"Fresh 0–4°C",ff:"Frozen below -18°C",sn:"Sender name",sp:"Sender phone (optional)",rn:"Receiver name",rpn:"Receiver phone (optional)",item:"Items",wt:"Weight (kg) (optional)",kg:"kg",create:"Create parcel & get tracking no.",all:"All parcels",flt:"Search name / phone / tracking no.",demo:"🔄 Sample data",clear:"🗑 Clear all data",empty:"No parcels yet",attach:"🖼 Add proof photo (gallery/camera)",chg:"🖼 Change photo (gallery/camera)",delph:"Delete photo",delp:"🗑 Delete parcel",sender:"Sender",receiver:"Receiver",status:"Status",proof:"Proof of delivery",cold:"Temperature-controlled truck: ",nf:"Tracking number not found: ",nf2:". Please check and try again",need:"Please enter a tracking number",made:"Created. Tracking no.: ",made2:". Share it with your customer",created:"Parcel created: ",needph:"Attach a proof photo before marking as delivered",upd:"Updated: ",photoOk:"Proof photo added",photoFull:"Photo storage is full. Delete old photos first",photoDel:"Photo deleted",deleted:"Parcel deleted: ",resetOk:"Reset to sample data",clearOk:"All data cleared",scanT:"Scan parcel QR",pick:"🖼 Choose QR photo from gallery / take photo",close:"Close",print:"Print label",saveq:"💾 Save QR",saved:"QR saved",hold:"Press and hold the image to save it",aim:"Point the camera at the QR on the parcel label",nocam:"Live camera is unavailable here. Tap the button below to choose a QR photo or take one",notq:"This QR is not a company tracking number",found:"Found parcel ",nolib:"QR reader failed to load. Check your connection and refresh",noread:"Couldn't read a QR from this photo. Try again closer and sharper",noimg:"Can't open this image. Try a JPG or PNG",rl:"Receiver: ",steps:["Parcel received","Arrived at origin hub","Loaded & departed","Arrived at destination hub","Delivered"]},
+zh:{brand:"普吉稳安运输",rt:"货物收送服务 曼谷 ⇄ 普吉",pk:"普吉",bk:"曼谷",home:"首页",reset:"🔄 重置数据",again:"再点一次确认",confirm:"确认？",tc:"查询包裹",ta:"管理包裹",h1:"输入运单号",ph:"例如 PK240001",go:"查询",sc:"扫码",try:"试试：PK240001（冷冻）、PK240002（生鲜）、PK240003（已签收）",add:"新增包裹",route:"路线",d1:"普吉 → 曼谷",d2:"曼谷 → 普吉",type:"货物类型",n:"普通",c:"生鲜",f:"冷冻",cf:"生鲜 0–4°C",ff:"冷冻 低于 -18°C",sn:"寄件人姓名",sp:"寄件人电话（选填）",rn:"收件人姓名",rpn:"收件人电话（选填）",item:"货物内容",wt:"重量（公斤）（选填）",kg:"公斤",create:"创建包裹并生成运单号",all:"全部包裹",flt:"搜索姓名/电话/运单号",demo:"🔄 示例数据",clear:"🗑 清空全部数据",empty:"暂无包裹",attach:"🖼 添加签收照片（相册/拍照）",chg:"🖼 更换照片（相册/拍照）",delph:"删除照片",delp:"🗑 删除包裹",sender:"寄件人",receiver:"收件人",status:"状态",proof:"签收凭证照片",cold:"温控车辆：",nf:"未找到运单号：",nf2:"，请检查后重试",need:"请输入运单号",made:"已创建，运单号：",made2:"，可直接发给客户",created:"已创建包裹：",needph:"请先添加签收照片再确认送达",upd:"已更新：",photoOk:"已添加签收照片",photoFull:"照片存储空间已满，请先删除旧照片",photoDel:"照片已删除",deleted:"已删除包裹：",resetOk:"已重置为示例数据",clearOk:"已清空全部数据",scanT:"扫描包裹二维码",pick:"🖼 从相册选择二维码照片 / 拍照",close:"关闭",print:"打印标签",saveq:"💾 保存二维码",saved:"二维码已保存",hold:"长按图片保存",aim:"将相机对准包裹标签上的二维码",nocam:"此页面无法使用实时相机，请点击下方按钮选择二维码照片或拍照",notq:"该二维码不是本公司运单号",found:"找到包裹 ",nolib:"二维码读取组件加载失败，请检查网络后刷新页面",noread:"无法从照片读取二维码，请靠近并拍清晰些再试",noimg:"无法打开该图片，请选择 JPG 或 PNG",rl:"收件人：",steps:["已揽收","到达始发中转站","已装车发出","到达目的地中转站","已签收"]}};
+var L="th",LOC={th:"th-TH",en:"en-GB",zh:"zh-CN"},PCT=[0,15,55,90,100],TK={normal:"n",chilled:"c",frozen:"f"},TF={chilled:"cf",frozen:"ff"};
+try{var sl=localStorage.getItem("pmk-lang");if(T[sl])L=sl}catch(e){}
+var KEY="pmk-parcels-v2",data=load(),pend={k:null,t:0},curId=null,lblId=null,pendPhoto=null;
+function t(k){var v=T[L][k];return typeof v==="string"?v.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,""):v}
+function ic(n){return'<svg class="ic" aria-hidden="true"><use href="#i-'+n+'"/></svg>'}
+function fmt(x){return new Date(x).toLocaleString(LOC[L],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function cities(p){return p.dir==="PKT-BKK"?[t("pk"),t("bk")]:[t("bk"),t("pk")]}
+function seed(){var n=Date.now(),h=36e5;return[
+{id:"PK240001",dir:"PKT-BKK",typ:"frozen",snd:"ร้านทะเลสดอันดามัน",sp:"081-234-5678",rcv:"คุณสมชาย",rp:"089-876-5432",desc:"กุ้งแช่แข็ง 3 ลัง",wt:60,step:2,log:[n-20*h,n-17*h,n-14*h]},
+{id:"PK240002",dir:"BKK-PKT",typ:"chilled",snd:"ตลาดไท",sp:"082-111-2233",rcv:"ร้านอาหารป่าตอง",rp:"076-345-678",desc:"ผักผลไม้สด 5 ลัง",wt:85,step:1,log:[n-6*h,n-3*h]},
+{id:"PK240003",dir:"PKT-BKK",typ:"normal",snd:"โรงงานภูเก็ต",sp:"076-222-333",rcv:"บริษัท ABC",rp:"02-345-6789",desc:"เครื่องจักร 1 พาเลท",wt:420,step:4,log:[n-40*h,n-37*h,n-34*h,n-8*h,n-1*h]}]}
+function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){return false}}
+function toast(m){var e=document.getElementById("toast");e.textContent=m;e.className="on";clearTimeout(toast.t);toast.t=setTimeout(function(){e.className=""},2600)}
+function apply(){var D=T[L];document.documentElement.lang=L;document.title=D.brand;
+document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
+document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=D[e.dataset.ph]});
+document.querySelectorAll("[data-al]").forEach(function(e){e.setAttribute("aria-label",D[e.dataset.al])});
+document.getElementById("lang").value=L;
+[["bRst","hdr","reset","refresh"],["bDemo","demo","demo","refresh"],["bClr","clr","clear","trash"]].forEach(function(a){var b=document.getElementById(a[0]);b.innerHTML=ic(a[3])+(pend.k===a[1]?t("confirm"):t(a[2]));b.className=pend.k===a[1]?"dg":""})}
+function setLang(l){L=l;try{localStorage.setItem("pmk-lang",l)}catch(e){}apply();render();if(curId)doLook(curId);if(lblId)showQR(lblId)}
+function conf(k,fn){clearTimeout(pend.t);if(pend.k===k){pend.k=null;fn();apply();render();return}pend.k=k;pend.t=setTimeout(function(){pend.k=null;apply();render()},3000);toast(t("again"));apply();render()}
+function tab(x){var c=x==="cus";document.getElementById("cus").className=c?"pane":"hide";document.getElementById("adm").className=c?"hide":"pane";
+document.getElementById("tCus").className=c?"on":"";document.getElementById("tAdm").className=c?"":"on";document.getElementById("tabs").className=c?"tabs":"tabs adm";if(!c)render()}
+function go(){closeScan();document.getElementById("lbl").className="";lblId=null;document.getElementById("lb").className="";tab("cus");curId=null;document.getElementById("res").innerHTML="";document.getElementById("err").textContent="";document.getElementById("q").value="";window.scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("pointerdown",function(e){var b=e.target.closest("button");if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement("span");
+d.className="rp";d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";b.appendChild(d);setTimeout(function(){d.remove()},600)});
+function find(id){return data.filter(function(x){return x.id===id})[0]}
+function look(){doLook(document.getElementById("q").value)}
+function doLook(v){var id=v.trim().toUpperCase(),p=find(id),r=document.getElementById("res");document.getElementById("err").textContent="";r.innerHTML="";curId=null;
+if(!p){document.getElementById("err").textContent=id?t("nf")+id+t("nf2"):t("need");return}
+curId=id;var d=cities(p),pct=PCT[p.step],S=t("steps"),tl=S.map(function(s,i){var c=i<p.step?"done":i===p.step?"done cur":"";return'<li class="'+c+'">'+s+(i<=p.step?"<small>"+fmt(p.log[i])+"</small>":"")+"</li>"}).join("");
+var cold=p.typ==="normal"?"":'<div class="hint">'+t("cold")+t(TF[p.typ])+"</div>";
+var tel=function(n){if(!n)return"-";return'<a href="tel:'+esc(n.replace(/[^0-9+]/g,""))+'">'+ic("phone")+esc(n)+"</a>"};
+r.innerHTML='<div class="card pane"><div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">'+p.id+'</h2><span class="chip t-'+p.typ+'">'+t(TK[p.typ])+"</span></div>"
++'<div style="font-weight:600;margin-top:8px;color:var(--c1)">'+S[p.step]+"</div>"
++'<div class="route"><div class="line"></div><div class="fill" style="width:'+pct+'%"></div><div class="truck" style="left:'+pct+'%">'+(p.step===4?ic("check"):ic("truck"))+'</div></div>'
++'<div class="ends"><span>'+d[0]+"</span><span>"+d[1]+"</span></div>"+cold
++'<ol class="tl">'+tl+"</ol>"
++'<div class="ct"><div><small>'+t("sender")+"</small>"+esc(p.snd)+"<br>"+tel(p.sp)+'</div><div><small>'+t("receiver")+"</small>"+esc(p.rcv)+"<br>"+tel(p.rp)+"</div></div>"
++'<p class="kv"><b>'+esc(p.desc)+"</b>"+(p.wt?" · "+p.wt+" "+t("kg"):"")+"</p>"
++(p.photo?'<div class="proof"><small class="hint">'+t("proof")+'</small><img src="'+p.photo+'" alt="'+t("proof")+'" onclick="zoom(this.src)"></div>':"")+"</div>"}
+function zoom(s){var l=document.getElementById("lb");l.firstChild.src=s;l.className="on"}
+function add(){var g=function(i){return document.getElementById(i).value.trim()},id=newId();
+data.unshift({id:id,dir:g("dir"),typ:g("typ"),snd:g("snd"),sp:g("sp"),rcv:g("rcv"),rp:g("rp"),desc:g("desc"),wt:g("wt")?parseFloat(g("wt")):null,step:0,log:[Date.now()]});save();
+["snd","sp","rcv","rp","desc","wt"].forEach(function(i){document.getElementById(i).value=""});
+document.getElementById("made").textContent=t("made")+id+t("made2");toast(t("created")+id);render();showQR(id)}
+function newId(){var id;do{id="PK"+(100000+Math.floor(Math.random()*900000))}while(find(id));return id}
+function advance(id){var p=find(id);if(!p||p.step>3)return;if(p.step===3&&!p.photo){toast(t("needph"));return}
+p.step++;p.log[p.step]=Date.now();save();toast(t("upd")+t("steps")[p.step]);render()}
+function pick(id){pendPhoto=id;var f=document.getElementById("file");f.value="";f.click()}
+document.getElementById("file").addEventListener("change",function(e){var fl=e.target.files[0];if(!fl||!pendPhoto)return;var id=pendPhoto,rd=new FileReader();
+rd.onload=function(){var im=new Image();im.onload=function(){var m=720,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;
+c.getContext("2d").drawImage(im,0,0,c.width,c.height);var p=find(id);p.photo=c.toDataURL("image/jpeg",.6);
+if(save())toast(t("photoOk"));else{delete p.photo;toast(t("photoFull"))}render()};im.onerror=function(){toast(t("noimg"))};im.src=rd.result};rd.readAsDataURL(fl)});
+function delPhoto(id){var p=find(id);delete p.photo;save();toast(t("photoDel"));render()}
+function delP(id){conf("d"+id,function(){data=data.filter(function(x){return x.id!==id});save();if(curId===id)go();toast(t("deleted")+id)})}
+function render(){var fq=(document.getElementById("flt").value||"").trim().toUpperCase(),S=t("steps"),rows=data.filter(function(p){return !fq||(p.id+p.snd+p.rcv+p.sp+p.rp).toUpperCase().indexOf(fq)>=0});
+document.getElementById("list").innerHTML=rows.length?rows.map(function(p){var d=cities(p),dp=pend.k==="d"+p.id;
+return'<div class="item"><b>'+p.id+' <span class="chip t-'+p.typ+'">'+t(TK[p.typ])+"</span></b>"
++"<small>"+d[0]+" → "+d[1]+" · "+esc(p.desc)+(p.wt?" · "+p.wt+" "+t("kg"):"")+"</small>"
++"<small>"+t("sender")+" "+esc(p.snd)+" "+esc(p.sp)+"</small><small>"+t("receiver")+" "+esc(p.rcv)+" "+esc(p.rp)+"</small>"
++'<small style="color:var(--c1);font-weight:500">'+t("status")+": "+S[p.step]+"</small>"
++(p.photo?'<div class="proof"><img src="'+p.photo+'" alt="'+t("proof")+'" style="max-height:140px" onclick="zoom(this.src)"></div>':"")
++'<div class="acts">'+(p.step<4?'<button class="pri" onclick="advance(\''+p.id+"')\">"+S[p.step+1]+"</button>":"")
++'<button onclick="showQR(\''+p.id+"')\">"+ic("qr")+"QR</button>"
++'<button onclick="pick(\''+p.id+"')\">"+ic("image")+(p.photo?t("chg"):t("attach"))+"</button>"
++(p.photo?'<button onclick="delPhoto(\''+p.id+"')\">"+t("delph")+"</button>":"")
++'<button'+(dp?' class="dg"':"")+' onclick="delP(\''+p.id+"')\">"+ic("trash")+(dp?t("confirm"):t("delp"))+"</button></div></div>"}).join(""):'<div class="hint">'+t("empty")+"</div>"}
+function showQR(id){var p=find(id);if(!p)return;lblId=id;var d=cities(p);document.getElementById("labc").innerHTML='<b>'+t("brand")+'</b><div style="margin:8px 0"><div id="qrbox"></div></div><div class="pid">'+p.id+'</div><small>'+d[0]+' → '+d[1]+' · '+t(TK[p.typ])+'</small><small>'+t("rl")+esc(p.rcv)+' '+esc(p.rp)+'</small><small>'+esc(p.desc)+(p.wt?' · '+p.wt+' '+t("kg"):'')+'</small>';
+try{new QRCode(document.getElementById("qrbox"),{text:p.id,width:190,height:190,correctLevel:QRCode.CorrectLevel.M})}catch(e){document.getElementById("qrbox").textContent=p.id}
+document.getElementById("lbl").className="on"}
+var sm=null,stream=null,raf=0,cv=document.createElement("canvas");
+function scan(m){sm=m;var s=document.getElementById("sc"),v=document.getElementById("sv"),msg=document.getElementById("scm");s.className="on";msg.textContent="";
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){msg.textContent=t("nocam");return}
+navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}}).then(function(st){stream=st;v.srcObject=st;v.play();msg.textContent=t("aim");tick()}).catch(function(){msg.textContent=t("nocam")})}
+function tick(){var v=document.getElementById("sv");if(typeof jsQR==="function"&&v.readyState===4&&v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;var x=cv.getContext("2d");x.drawImage(v,0,0);var r=jsQR(x.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);if(r&&r.data){got(r.data);return}}raf=requestAnimationFrame(tick)}
+function closeScan(){cancelAnimationFrame(raf);if(stream){stream.getTracks().forEach(function(x){x.stop()});stream=null}document.getElementById("sc").className=""}
+function got(x){var m=String(x).toUpperCase().match(/PK\d+/);closeScan();if(!m){toast(t("notq"));return}
+if(sm==="cus"){document.getElementById("q").value=m[0];look()}else{document.getElementById("flt").value=m[0];render();toast(t("found")+m[0])}}
+document.getElementById("sf").addEventListener("change",function(e){var f=e.target.files[0];if(!f)return;var rd=new FileReader(),msg=document.getElementById("scm");rd.onload=function(){var im=new Image();im.onload=function(){
+if(typeof jsQR!=="function"){msg.textContent=t("nolib");return}
+var k=Math.min(1,1000/Math.max(im.width,im.height));cv.width=im.width*k;cv.height=im.height*k;var x=cv.getContext("2d");x.drawImage(im,0,0,cv.width,cv.height);
+var r=jsQR(x.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);if(r&&r.data)got(r.data);else msg.textContent=t("noread")};
+im.onerror=function(){msg.textContent=t("noimg")};im.src=rd.result};rd.readAsDataURL(f);e.target.value=""});
+function saveQR(){var p=find(lblId);if(!p)return;var tmp=document.createElement("div");try{new QRCode(tmp,{text:p.id,width:340,height:340,correctLevel:QRCode.CorrectLevel.M})}catch(e){return}
+var src=tmp.querySelector("canvas");if(!src)return;var c=document.createElement("canvas");c.width=420;c.height=500;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,420,500);x.imageSmoothingEnabled=false;x.drawImage(src,40,30,340,340);
+x.fillStyle="#0c1d2e";x.textAlign="center";x.font="bold 40px Prompt,sans-serif";x.fillText(p.id,210,425);x.font="22px Prompt,sans-serif";x.fillText(t("brand"),210,470);
+c.toBlob(function(b){claude.use("downloads").then(function(d){if(!d)throw{code:"unavailable"};return d.save({filename:p.id+".png",data:b})}).then(function(){toast(t("saved"))}).catch(function(e){if(e&&e.code==="declined")return;zoom(c.toDataURL("image/png"));toast(t("hold"))})},"image/png")}
+function resetDemo(){data=seed();save();document.getElementById("made").textContent="";curId=null;document.getElementById("res").innerHTML="";toast(t("resetOk"))}
+function clearAll(){data=[];save();document.getElementById("made").textContent="";curId=null;document.getElementById("res").innerHTML="";toast(t("clearOk"))}
+apply();render();
+</script>
+</body>
+</html>
