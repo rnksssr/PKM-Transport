@@ -10,10 +10,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#071326">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap">
@@ -27,6 +26,14 @@ body{margin:0;color:var(--tx);font:16px/1.55 Prompt,"Noto Sans Thai","Noto Sans 
 main{max-width:640px;margin:0 auto;padding:16px 16px 40px}
 header{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
 header svg{width:58px;height:58px;flex:none;filter:drop-shadow(0 4px 14px rgba(34,211,238,.35))}
+header img{width:58px;height:58px;flex:none;border-radius:14px;filter:drop-shadow(0 4px 14px rgba(34,150,255,.4))}
+.hh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.hh h2{margin:0}
+.hh button{min-height:36px;padding:4px 12px;font-size:13px}
+.hi{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--ln)}.hi:first-child{border-top:0}
+.hmain{flex:1;min-width:0;display:block;text-align:left;background:none;border:0;padding:4px 2px;min-height:44px}
+.hmain small{display:block;color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb{width:40px;min-height:40px;padding:0;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}.hb .ic{margin:0}.hb.off{color:var(--mu)}
+.new{background:var(--c1);color:#fff;border-radius:99px;font-size:11px;padding:1px 8px;margin-left:6px;font-weight:600}
 .brand{font-size:21px;font-weight:700;line-height:1.2;background:linear-gradient(90deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .tag{font-size:15px;color:var(--mu);font-weight:500}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -131,6 +138,9 @@ ol.tl small{display:block;color:var(--mu);font-weight:400}
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></symbol>
 <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2z"/><path d="M13 9h5l3 3v4h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-belloff" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
@@ -138,28 +148,7 @@ ol.tl small{display:block;color:var(--mu);font-weight:400}
 </defs></svg>
 <main>
 <header>
-<svg viewBox="0 0 512 512" role="img" aria-label="PKM Transport">
-<defs>
-<linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1230"/><stop offset="1" stop-color="#062a45"/></linearGradient>
-<radialGradient id="hg1" cx=".22" cy=".1" r=".8"><stop offset="0" stop-color="#22d3ee" stop-opacity=".42"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
-<radialGradient id="hg2" cx=".95" cy=".95" r=".7"><stop offset="0" stop-color="#6366f1" stop-opacity=".4"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></radialGradient>
-<radialGradient id="hsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#22d3ee" stop-opacity=".5"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
-<linearGradient id="ht" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0fbff"/><stop offset="1" stop-color="#6fe3f7"/></linearGradient>
-<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b9bff"/><stop offset="1" stop-color="#2358e6"/></linearGradient>
-<linearGradient id="hr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3fd1"/><stop offset="1" stop-color="#1b2f9e"/></linearGradient>
-<linearGradient id="htp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
-</defs>
-<rect width="512" height="512" rx="116" fill="url(#hbg)"/>
-<rect width="512" height="512" rx="116" fill="url(#hg1)"/>
-<rect width="512" height="512" rx="116" fill="url(#hg2)"/>
-<ellipse cx="256" cy="424" rx="150" ry="26" fill="url(#hsh)"/>
-<polygon points="256,106 386,181 256,256 126,181" fill="url(#ht)"/>
-<polygon points="126,181 256,256 256,406 126,331" fill="url(#hl)"/>
-<polygon points="386,181 256,256 256,406 386,331" fill="url(#hr)"/>
-<polygon points="204,136 334,211 308,226 178,151" fill="url(#htp)"/>
-<polygon points="334,211 308,226 308,376 334,361" fill="url(#htp)"/>
-<g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linejoin="round"><polygon points="256,106 386,181 386,331 256,406 126,331 126,181"/><path d="M126 181L256 256L386 181M256 256V406"/></g>
-</svg>
+<img src="icon-192.png?v=2" width="58" height="58" alt="PKM Transport">
 <div><div class="brand" data-i="brand"></div><div class="tag" data-i="rt"></div></div>
 </header>
 
@@ -180,7 +169,8 @@ ol.tl small{display:block;color:var(--mu);font-weight:400}
 <button class="pri" type="submit" data-i="go"></button><button type="button" onclick="scan('cus')"><svg class="ic"><use href="#i-scan"/></svg><span data-i="sc"></span></button></form>
 <div class="hint" data-i="try"></div>
 <div id="err" class="err"></div></div>
-<div id="res"></div></section>
+<div id="res"></div>
+<div class="card" id="histCard"><div class="hh"><h2 data-i="hist"></h2><button id="hClr" class="hide" onclick="histClear()"></button></div><div id="notifRow"></div><div id="histList"></div></div></section>
 
 <section id="adm" class="hide">
 <div id="adLogin" class="card"><h2 data-i="login"></h2>
@@ -224,12 +214,12 @@ import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,updateProf
 import {getFirestore,collection,doc,getDoc,setDoc,updateDoc,deleteDoc,deleteField,onSnapshot,query,orderBy,writeBatch} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 var cfg={apiKey:"AIzaSyBsp8blXkfhzL-TxBph-PYBI3EunYwXpj8",authDomain:"pkm-transport.firebaseapp.com",projectId:"pkm-transport",storageBucket:"pkm-transport.firebasestorage.app",messagingSenderId:"816355602117",appId:"1:816355602117:web:3f557ffb9fec956d820aac"};
-var app=initializeApp(cfg),db=getFirestore(app),auth=getAuth(app),user=null,data=[],unsubList=null,unsubOne=null,curP=null,lblP=null,pendPhoto=null,sm=null,stream=null,raf=0,cv=document.createElement("canvas"),pend={k:null,t:0},editingName=false;
+var app=initializeApp(cfg),db=getFirestore(app),auth=getAuth(app),user=null,data=[],unsubList=null,unsubOne=null,curP=null,lblP=null,pendPhoto=null,sm=null,stream=null,raf=0,cv=document.createElement("canvas"),pend={k:null,t:0},editingName=false,watchers={},hist=(function(){try{var a=JSON.parse(localStorage.getItem("pmk-hist"));return Array.isArray(a)?a:[]}catch(e){return[]}})();
 
 var T={
-th:{brand:"ภูเก็ตมั่นคงขนส่ง",rt:"บริการรับ-ส่งสินค้า กรุงเทพ ⇄ ภูเก็ต",pk:"ภูเก็ต",bk:"กรุงเทพ",home:"หน้าแรก",reset:"รีเซ็ตข้อมูล",again:"กดอีกครั้งเพื่อยืนยัน",confirm:"ยืนยัน?",tc:"เช็คสถานะพัสดุ",ta:"พนักงาน",h1:"กรอกเลขพัสดุ",ph:"เช่น PK1234567890",go:"ค้นหา",sc:"สแกน",try:"กรอกเลขพัสดุที่ได้รับจากผู้ส่ง หรือสแกน QR บนป้ายพัสดุ",login:"เข้าสู่ระบบพนักงาน",email:"อีเมล",pw:"รหัสผ่าน",signin:"เข้าสู่ระบบ",remember:"จดจำการเข้าสู่ระบบในเครื่องนี้",signout:"ออกจากระบบ",loginErr:"อีเมลหรือรหัสผ่านไม่ถูกต้อง",as:"ล็อกอินเป็น: ",dberr:"ทำรายการไม่สำเร็จ",uname:"Username",save:"บันทึก",edit:"แก้ไข",cancel:"ยกเลิก",unameHint:"ตั้งชื่อที่จะแสดงแทนอีเมล และใช้บันทึกว่าใครเป็นคนเพิ่มพัสดุ",unameNone:"ยังไม่ได้ตั้ง Username",needUser:"กรุณาตั้ง Username ก่อนเพิ่มพัสดุ",unameOk:"บันทึก Username แล้ว",unameBad:"Username ต้องยาว 2–20 ตัวอักษร",by:"เพิ่มโดย: ",add:"เพิ่มพัสดุใหม่",route:"เส้นทาง",d1:"ภูเก็ต → กรุงเทพ",d2:"กรุงเทพ → ภูเก็ต",type:"ประเภทสินค้า",n:"ทั่วไป",c:"ของสด",f:"แช่แข็ง",cf:"ของสด 0–4°C",ff:"แช่แข็ง ต่ำกว่า -18°C",sn:"ชื่อผู้ส่ง",sp:"เบอร์ผู้ส่ง (ไม่บังคับ)",rn:"ชื่อผู้รับ",rpn:"เบอร์ผู้รับ (ไม่บังคับ)",item:"รายการสินค้า",wt:"น้ำหนัก (กก.) (ไม่บังคับ)",kg:"กก.",create:"สร้างพัสดุและออกเลขติดตาม",all:"พัสดุทั้งหมด",flt:"ค้นหาชื่อ/เบอร์/เลขพัสดุ",demo:"ข้อมูลตัวอย่าง",clear:"ล้างข้อมูลทั้งหมด",empty:"ยังไม่มีพัสดุ",attach:"แนบรูปหลักฐาน (คลัง/ถ่าย)",chg:"เปลี่ยนรูป (คลัง/ถ่าย)",delph:"ลบรูป",delp:"ลบพัสดุ",sender:"ผู้ส่ง",receiver:"ผู้รับ",status:"สถานะ",proof:"รูปหลักฐานการส่งมอบ",cold:"รถควบคุมอุณหภูมิ: ",nf:"ไม่พบเลขพัสดุ ",nf2:" กรุณาตรวจสอบเลขอีกครั้ง",need:"กรุณากรอกเลขพัสดุ",made:"สร้างแล้ว เลขติดตาม: ",made2:" ส่งเลขนี้ให้ลูกค้าได้เลย",created:"สร้างพัสดุ ",needph:"กรุณาแนบรูปหลักฐานก่อนส่งมอบ",upd:"อัปเดต: ",photoOk:"แนบรูปหลักฐานแล้ว",photoDel:"ลบรูปแล้ว",deleted:"ลบพัสดุแล้ว: ",resetOk:"รีเซ็ตเป็นข้อมูลตัวอย่างแล้ว",clearOk:"ล้างข้อมูลทั้งหมดแล้ว",scanT:"สแกน QR พัสดุ",pick:"เลือกรูป QR จากคลัง / ถ่ายรูป",close:"ปิด",print:"พิมพ์ป้าย",saveq:"บันทึก QR",saved:"บันทึก QR แล้ว",hold:"กดค้างที่รูปเพื่อบันทึกลงเครื่อง",aim:"หันกล้องไปที่ QR บนป้ายพัสดุ",nocam:"เปิดกล้องสดไม่ได้ในหน้านี้ กดปุ่มด้านล่างเพื่อเลือกรูป QR จากคลังหรือถ่ายรูปแทน",notq:"QR นี้ไม่ใช่เลขพัสดุของบริษัท",found:"พบพัสดุ ",nolib:"ตัวอ่าน QR โหลดไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า",noread:"อ่าน QR จากรูปไม่ได้ ลองถ่ายใหม่ให้ใกล้และชัดขึ้น",noimg:"เปิดรูปนี้ไม่ได้ ลองเลือกรูปแบบ JPG หรือ PNG",rl:"ผู้รับ: ",steps:["รับของแล้ว","ถึงศูนย์คัดแยกต้นทาง","ขึ้นรถและออกเดินทาง","ถึงศูนย์ปลายทาง","ส่งมอบสำเร็จ"]},
-en:{brand:"PKM Transport",rt:"Cargo pickup & delivery · Bangkok ⇄ Phuket",pk:"Phuket",bk:"Bangkok",home:"Home",reset:"Reset data",again:"Tap again to confirm",confirm:"Confirm?",tc:"Track parcel",ta:"Staff",h1:"Enter tracking number",ph:"e.g. PK1234567890",go:"Search",sc:"Scan",try:"Enter the tracking number from your sender, or scan the QR on the parcel label",login:"Staff login",email:"Email",pw:"Password",signin:"Sign in",remember:"Remember me on this device",signout:"Sign out",loginErr:"Incorrect email or password",as:"Signed in as: ",dberr:"Action failed",uname:"Username",save:"Save",edit:"Edit",cancel:"Cancel",unameHint:"Set the name shown instead of your email. It records who added each parcel",unameNone:"No username set",needUser:"Set a username before adding parcels",unameOk:"Username saved",unameBad:"Username must be 2–20 characters",by:"Added by: ",add:"Add new parcel",route:"Route",d1:"Phuket → Bangkok",d2:"Bangkok → Phuket",type:"Cargo type",n:"General",c:"Fresh",f:"Frozen",cf:"Fresh 0–4°C",ff:"Frozen below -18°C",sn:"Sender name",sp:"Sender phone (optional)",rn:"Receiver name",rpn:"Receiver phone (optional)",item:"Items",wt:"Weight (kg) (optional)",kg:"kg",create:"Create parcel & get tracking no.",all:"All parcels",flt:"Search name / phone / tracking no.",demo:"Sample data",clear:"Clear all data",empty:"No parcels yet",attach:"Add proof photo (gallery/camera)",chg:"Change photo (gallery/camera)",delph:"Delete photo",delp:"Delete parcel",sender:"Sender",receiver:"Receiver",status:"Status",proof:"Proof of delivery",cold:"Temperature-controlled truck: ",nf:"Tracking number not found: ",nf2:". Please check and try again",need:"Please enter a tracking number",made:"Created. Tracking no.: ",made2:". Share it with your customer",created:"Parcel created: ",needph:"Attach a proof photo before marking as delivered",upd:"Updated: ",photoOk:"Proof photo added",photoDel:"Photo deleted",deleted:"Parcel deleted: ",resetOk:"Reset to sample data",clearOk:"All data cleared",scanT:"Scan parcel QR",pick:"Choose QR photo from gallery / take photo",close:"Close",print:"Print label",saveq:"Save QR",saved:"QR saved",hold:"Press and hold the image to save it",aim:"Point the camera at the QR on the parcel label",nocam:"Live camera is unavailable here. Tap the button below to choose a QR photo or take one",notq:"This QR is not a company tracking number",found:"Found parcel ",nolib:"QR reader failed to load. Check your connection and refresh",noread:"Couldn't read a QR from this photo. Try again closer and sharper",noimg:"Can't open this image. Try a JPG or PNG",rl:"Receiver: ",steps:["Parcel received","Arrived at origin hub","Loaded & departed","Arrived at destination hub","Delivered"]},
-zh:{brand:"普吉稳安运输",rt:"货物收送服务 曼谷 ⇄ 普吉",pk:"普吉",bk:"曼谷",home:"首页",reset:"重置数据",again:"再点一次确认",confirm:"确认？",tc:"查询包裹",ta:"员工",h1:"输入运单号",ph:"例如 PK1234567890",go:"查询",sc:"扫码",try:"请输入寄件人提供的运单号，或扫描包裹标签上的二维码",login:"员工登录",email:"邮箱",pw:"密码",signin:"登录",remember:"在此设备上记住登录",signout:"退出登录",loginErr:"邮箱或密码错误",as:"当前账号：",dberr:"操作失败",uname:"用户名",save:"保存",edit:"编辑",cancel:"取消",unameHint:"设置显示名称（代替邮箱），用于记录由谁添加包裹",unameNone:"未设置用户名",needUser:"请先设置用户名再添加包裹",unameOk:"用户名已保存",unameBad:"用户名需为 2–20 个字符",by:"添加人：",add:"新增包裹",route:"路线",d1:"普吉 → 曼谷",d2:"曼谷 → 普吉",type:"货物类型",n:"普通",c:"生鲜",f:"冷冻",cf:"生鲜 0–4°C",ff:"冷冻 低于 -18°C",sn:"寄件人姓名",sp:"寄件人电话（选填）",rn:"收件人姓名",rpn:"收件人电话（选填）",item:"货物内容",wt:"重量（公斤）（选填）",kg:"公斤",create:"创建包裹并生成运单号",all:"全部包裹",flt:"搜索姓名/电话/运单号",demo:"示例数据",clear:"清空全部数据",empty:"暂无包裹",attach:"添加签收照片（相册/拍照）",chg:"更换照片（相册/拍照）",delph:"删除照片",delp:"删除包裹",sender:"寄件人",receiver:"收件人",status:"状态",proof:"签收凭证照片",cold:"温控车辆：",nf:"未找到运单号：",nf2:"，请检查后重试",need:"请输入运单号",made:"已创建，运单号：",made2:"，可直接发给客户",created:"已创建包裹：",needph:"请先添加签收照片再确认送达",upd:"已更新：",photoOk:"已添加签收照片",photoDel:"照片已删除",deleted:"已删除包裹：",resetOk:"已重置为示例数据",clearOk:"已清空全部数据",scanT:"扫描包裹二维码",pick:"从相册选择二维码照片 / 拍照",close:"关闭",print:"打印标签",saveq:"保存二维码",saved:"二维码已保存",hold:"长按图片保存",aim:"将相机对准包裹标签上的二维码",nocam:"此页面无法使用实时相机，请点击下方按钮选择二维码照片或拍照",notq:"该二维码不是本公司运单号",found:"找到包裹 ",nolib:"二维码读取组件加载失败，请检查网络后刷新页面",noread:"无法从照片读取二维码，请靠近并拍清晰些再试",noimg:"无法打开该图片，请选择 JPG 或 PNG",rl:"收件人：",steps:["已揽收","到达始发中转站","已装车发出","到达目的地中转站","已签收"]}};
+th:{brand:"ภูเก็ตมั่นคงขนส่ง",rt:"บริการรับ-ส่งสินค้า กรุงเทพ ⇄ ภูเก็ต",pk:"ภูเก็ต",bk:"กรุงเทพ",home:"หน้าแรก",reset:"รีเซ็ตข้อมูล",again:"กดอีกครั้งเพื่อยืนยัน",confirm:"ยืนยัน?",tc:"เช็คสถานะพัสดุ",ta:"พนักงาน",h1:"กรอกเลขพัสดุ",ph:"เช่น PK1234567890",go:"ค้นหา",sc:"สแกน",try:"กรอกเลขพัสดุที่ได้รับจากผู้ส่ง หรือสแกน QR บนป้ายพัสดุ",login:"เข้าสู่ระบบพนักงาน",email:"อีเมล",pw:"รหัสผ่าน",signin:"เข้าสู่ระบบ",remember:"จดจำการเข้าสู่ระบบในเครื่องนี้",signout:"ออกจากระบบ",loginErr:"อีเมลหรือรหัสผ่านไม่ถูกต้อง",as:"ล็อกอินเป็น: ",dberr:"ทำรายการไม่สำเร็จ",uname:"Username",save:"บันทึก",edit:"แก้ไข",cancel:"ยกเลิก",unameHint:"ตั้งชื่อที่จะแสดงแทนอีเมล และใช้บันทึกว่าใครเป็นคนเพิ่มพัสดุ",unameNone:"ยังไม่ได้ตั้ง Username",needUser:"กรุณาตั้ง Username ก่อนเพิ่มพัสดุ",unameOk:"บันทึก Username แล้ว",unameBad:"Username ต้องยาว 2–20 ตัวอักษร",by:"เพิ่มโดย: ",hist:"ประวัติการติดตาม",histEmpty:"ยังไม่มีประวัติ พัสดุที่ค้นหาหรือสแกนเจอจะถูกบันทึกไว้ที่นี่ (เก็บในเครื่องนี้เท่านั้น)",clearH:"ล้างประวัติ",histCleared:"ล้างประวัติแล้ว",notifOn:"เปิดการแจ้งเตือน",notifIsOn:"เปิดการแจ้งเตือนแล้ว",notifNote:"จะแจ้งเมื่อสถานะพัสดุที่ติดตามเปลี่ยน ขณะเปิดแอพไว้หรือเปิดแอพขึ้นมาใหม่",notifDenied:"การแจ้งเตือนถูกบล็อกอยู่ เปิดได้ที่การตั้งค่าเว็บไซต์ในเบราว์เซอร์",notifIos:"บน iPhone ต้องเพิ่มเว็บนี้ลงหน้าจอโฮม (Add to Home Screen) แล้วเปิดจากไอคอนก่อน จึงจะเปิดการแจ้งเตือนได้",notifNo:"เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน",notifTest:"การแจ้งเตือนพร้อมใช้งานแล้ว",new:"ใหม่",watch:"แจ้งเตือนพัสดุนี้",updMsg:"สถานะอัปเดต ",add:"เพิ่มพัสดุใหม่",route:"เส้นทาง",d1:"ภูเก็ต → กรุงเทพ",d2:"กรุงเทพ → ภูเก็ต",type:"ประเภทสินค้า",n:"ทั่วไป",c:"ของสด",f:"แช่แข็ง",cf:"ของสด 0–4°C",ff:"แช่แข็ง ต่ำกว่า -18°C",sn:"ชื่อผู้ส่ง",sp:"เบอร์ผู้ส่ง (ไม่บังคับ)",rn:"ชื่อผู้รับ",rpn:"เบอร์ผู้รับ (ไม่บังคับ)",item:"รายการสินค้า",wt:"น้ำหนัก (กก.) (ไม่บังคับ)",kg:"กก.",create:"สร้างพัสดุและออกเลขติดตาม",all:"พัสดุทั้งหมด",flt:"ค้นหาชื่อ/เบอร์/เลขพัสดุ",demo:"ข้อมูลตัวอย่าง",clear:"ล้างข้อมูลทั้งหมด",empty:"ยังไม่มีพัสดุ",attach:"แนบรูปหลักฐาน (คลัง/ถ่าย)",chg:"เปลี่ยนรูป (คลัง/ถ่าย)",delph:"ลบรูป",delp:"ลบพัสดุ",sender:"ผู้ส่ง",receiver:"ผู้รับ",status:"สถานะ",proof:"รูปหลักฐานการส่งมอบ",cold:"รถควบคุมอุณหภูมิ: ",nf:"ไม่พบเลขพัสดุ ",nf2:" กรุณาตรวจสอบเลขอีกครั้ง",need:"กรุณากรอกเลขพัสดุ",made:"สร้างแล้ว เลขติดตาม: ",made2:" ส่งเลขนี้ให้ลูกค้าได้เลย",created:"สร้างพัสดุ ",needph:"กรุณาแนบรูปหลักฐานก่อนส่งมอบ",upd:"อัปเดต: ",photoOk:"แนบรูปหลักฐานแล้ว",photoDel:"ลบรูปแล้ว",deleted:"ลบพัสดุแล้ว: ",resetOk:"รีเซ็ตเป็นข้อมูลตัวอย่างแล้ว",clearOk:"ล้างข้อมูลทั้งหมดแล้ว",scanT:"สแกน QR พัสดุ",pick:"เลือกรูป QR จากคลัง / ถ่ายรูป",close:"ปิด",print:"พิมพ์ป้าย",saveq:"บันทึก QR",saved:"บันทึก QR แล้ว",hold:"กดค้างที่รูปเพื่อบันทึกลงเครื่อง",aim:"หันกล้องไปที่ QR บนป้ายพัสดุ",nocam:"เปิดกล้องสดไม่ได้ในหน้านี้ กดปุ่มด้านล่างเพื่อเลือกรูป QR จากคลังหรือถ่ายรูปแทน",notq:"QR นี้ไม่ใช่เลขพัสดุของบริษัท",found:"พบพัสดุ ",nolib:"ตัวอ่าน QR โหลดไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วรีเฟรชหน้า",noread:"อ่าน QR จากรูปไม่ได้ ลองถ่ายใหม่ให้ใกล้และชัดขึ้น",noimg:"เปิดรูปนี้ไม่ได้ ลองเลือกรูปแบบ JPG หรือ PNG",rl:"ผู้รับ: ",steps:["รับของแล้ว","ถึงศูนย์คัดแยกต้นทาง","ขึ้นรถและออกเดินทาง","ถึงศูนย์ปลายทาง","ส่งมอบสำเร็จ"]},
+en:{brand:"PKM Transport",rt:"Cargo pickup & delivery · Bangkok ⇄ Phuket",pk:"Phuket",bk:"Bangkok",home:"Home",reset:"Reset data",again:"Tap again to confirm",confirm:"Confirm?",tc:"Track parcel",ta:"Staff",h1:"Enter tracking number",ph:"e.g. PK1234567890",go:"Search",sc:"Scan",try:"Enter the tracking number from your sender, or scan the QR on the parcel label",login:"Staff login",email:"Email",pw:"Password",signin:"Sign in",remember:"Remember me on this device",signout:"Sign out",loginErr:"Incorrect email or password",as:"Signed in as: ",dberr:"Action failed",uname:"Username",save:"Save",edit:"Edit",cancel:"Cancel",unameHint:"Set the name shown instead of your email. It records who added each parcel",unameNone:"No username set",needUser:"Set a username before adding parcels",unameOk:"Username saved",unameBad:"Username must be 2–20 characters",by:"Added by: ",hist:"Tracking history",histEmpty:"No history yet. Parcels you look up or scan are saved here (on this device only)",clearH:"Clear history",histCleared:"History cleared",notifOn:"Enable notifications",notifIsOn:"Notifications on",notifNote:"You will be notified when a tracked parcel changes status, while the app is open or when you reopen it",notifDenied:"Notifications are blocked. Enable them in your browser site settings",notifIos:"On iPhone, add this site to your Home Screen and open it from the icon to enable notifications",notifNo:"This browser does not support notifications",notifTest:"Notifications are ready",new:"New",watch:"Notify for this parcel",updMsg:"Status updated ",add:"Add new parcel",route:"Route",d1:"Phuket → Bangkok",d2:"Bangkok → Phuket",type:"Cargo type",n:"General",c:"Fresh",f:"Frozen",cf:"Fresh 0–4°C",ff:"Frozen below -18°C",sn:"Sender name",sp:"Sender phone (optional)",rn:"Receiver name",rpn:"Receiver phone (optional)",item:"Items",wt:"Weight (kg) (optional)",kg:"kg",create:"Create parcel & get tracking no.",all:"All parcels",flt:"Search name / phone / tracking no.",demo:"Sample data",clear:"Clear all data",empty:"No parcels yet",attach:"Add proof photo (gallery/camera)",chg:"Change photo (gallery/camera)",delph:"Delete photo",delp:"Delete parcel",sender:"Sender",receiver:"Receiver",status:"Status",proof:"Proof of delivery",cold:"Temperature-controlled truck: ",nf:"Tracking number not found: ",nf2:". Please check and try again",need:"Please enter a tracking number",made:"Created. Tracking no.: ",made2:". Share it with your customer",created:"Parcel created: ",needph:"Attach a proof photo before marking as delivered",upd:"Updated: ",photoOk:"Proof photo added",photoDel:"Photo deleted",deleted:"Parcel deleted: ",resetOk:"Reset to sample data",clearOk:"All data cleared",scanT:"Scan parcel QR",pick:"Choose QR photo from gallery / take photo",close:"Close",print:"Print label",saveq:"Save QR",saved:"QR saved",hold:"Press and hold the image to save it",aim:"Point the camera at the QR on the parcel label",nocam:"Live camera is unavailable here. Tap the button below to choose a QR photo or take one",notq:"This QR is not a company tracking number",found:"Found parcel ",nolib:"QR reader failed to load. Check your connection and refresh",noread:"Couldn't read a QR from this photo. Try again closer and sharper",noimg:"Can't open this image. Try a JPG or PNG",rl:"Receiver: ",steps:["Parcel received","Arrived at origin hub","Loaded & departed","Arrived at destination hub","Delivered"]},
+zh:{brand:"普吉稳安运输",rt:"货物收送服务 曼谷 ⇄ 普吉",pk:"普吉",bk:"曼谷",home:"首页",reset:"重置数据",again:"再点一次确认",confirm:"确认？",tc:"查询包裹",ta:"员工",h1:"输入运单号",ph:"例如 PK1234567890",go:"查询",sc:"扫码",try:"请输入寄件人提供的运单号，或扫描包裹标签上的二维码",login:"员工登录",email:"邮箱",pw:"密码",signin:"登录",remember:"在此设备上记住登录",signout:"退出登录",loginErr:"邮箱或密码错误",as:"当前账号：",dberr:"操作失败",uname:"用户名",save:"保存",edit:"编辑",cancel:"取消",unameHint:"设置显示名称（代替邮箱），用于记录由谁添加包裹",unameNone:"未设置用户名",needUser:"请先设置用户名再添加包裹",unameOk:"用户名已保存",unameBad:"用户名需为 2–20 个字符",by:"添加人：",hist:"查询记录",histEmpty:"暂无记录，查询或扫描过的包裹会保存在这里（仅保存在本设备）",clearH:"清除记录",histCleared:"记录已清除",notifOn:"开启通知",notifIsOn:"通知已开启",notifNote:"所跟踪包裹状态变化时通知（应用打开时，或重新打开时）",notifDenied:"通知已被屏蔽，请在浏览器的网站设置中开启",notifIos:"iPhone 需先将本网站添加到主屏幕，并从图标打开，才能开启通知",notifNo:"此浏览器不支持通知",notifTest:"通知已就绪",new:"新",watch:"通知此包裹",updMsg:"状态已更新 ",add:"新增包裹",route:"路线",d1:"普吉 → 曼谷",d2:"曼谷 → 普吉",type:"货物类型",n:"普通",c:"生鲜",f:"冷冻",cf:"生鲜 0–4°C",ff:"冷冻 低于 -18°C",sn:"寄件人姓名",sp:"寄件人电话（选填）",rn:"收件人姓名",rpn:"收件人电话（选填）",item:"货物内容",wt:"重量（公斤）（选填）",kg:"公斤",create:"创建包裹并生成运单号",all:"全部包裹",flt:"搜索姓名/电话/运单号",demo:"示例数据",clear:"清空全部数据",empty:"暂无包裹",attach:"添加签收照片（相册/拍照）",chg:"更换照片（相册/拍照）",delph:"删除照片",delp:"删除包裹",sender:"寄件人",receiver:"收件人",status:"状态",proof:"签收凭证照片",cold:"温控车辆：",nf:"未找到运单号：",nf2:"，请检查后重试",need:"请输入运单号",made:"已创建，运单号：",made2:"，可直接发给客户",created:"已创建包裹：",needph:"请先添加签收照片再确认送达",upd:"已更新：",photoOk:"已添加签收照片",photoDel:"照片已删除",deleted:"已删除包裹：",resetOk:"已重置为示例数据",clearOk:"已清空全部数据",scanT:"扫描包裹二维码",pick:"从相册选择二维码照片 / 拍照",close:"关闭",print:"打印标签",saveq:"保存二维码",saved:"二维码已保存",hold:"长按图片保存",aim:"将相机对准包裹标签上的二维码",nocam:"此页面无法使用实时相机，请点击下方按钮选择二维码照片或拍照",notq:"该二维码不是本公司运单号",found:"找到包裹 ",nolib:"二维码读取组件加载失败，请检查网络后刷新页面",noread:"无法从照片读取二维码，请靠近并拍清晰些再试",noimg:"无法打开该图片，请选择 JPG 或 PNG",rl:"收件人：",steps:["已揽收","到达始发中转站","已装车发出","到达目的地中转站","已签收"]}};
 var L="th",LOC={th:"th-TH",en:"en-GB",zh:"zh-CN"},PCT=[0,15,55,90,100],TK={normal:"n",chilled:"c",frozen:"f"},TF={chilled:"cf",frozen:"ff"};
 try{var sl=localStorage.getItem("pmk-lang");if(T[sl])L=sl}catch(e){}
 function t(k){var v=T[L][k];return typeof v==="string"?v.replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/u,""):v}
@@ -290,7 +280,7 @@ function look(){doLook($("q").value)}
 function doLook(v){var id=v.trim().toUpperCase(),er=$("err");er.textContent="";if(unsubOne){unsubOne();unsubOne=null}curP=null;renderResult();
 if(!id){er.textContent=t("need");return}
 if(!/^PK\d{4,12}$/.test(id)){er.textContent=t("nf")+id+t("nf2");return}
-unsubOne=onSnapshot(doc(db,"parcels",id),function(s){if(!s.exists()){curP=null;renderResult();er.textContent=t("nf")+id+t("nf2");return}er.textContent="";curP=Object.assign({id:s.id},s.data());renderResult()},function(e){curP=null;renderResult();er.textContent=t("dberr")+(e&&e.code?" ("+e.code+")":"")})}
+unsubOne=onSnapshot(doc(db,"parcels",id),function(s){if(!s.exists()){curP=null;renderResult();er.textContent=t("nf")+id+t("nf2");return}er.textContent="";curP=Object.assign({id:s.id},s.data());renderResult();track(curP,true)},function(e){curP=null;renderResult();er.textContent=t("dberr")+(e&&e.code?" ("+e.code+")":"")})}
 function renderResult(){var r=$("res"),p=curP;if(!p){r.innerHTML="";return}
 var d=cities(p),pct=PCT[p.step],S=t("steps"),tl=S.map(function(s,i){var c=i<p.step?"done":i===p.step?"done cur":"";return'<li class="'+c+'">'+s+(i<=p.step&&p.log&&p.log[i]?"<small>"+fmt(p.log[i])+"</small>":"")+"</li>"}).join("");
 var cold=p.typ==="normal"?"":'<div class="hint">'+t("cold")+t(TF[p.typ])+"</div>";
@@ -323,7 +313,7 @@ async function delPhoto(id){try{await updateDoc(doc(db,"parcels",id),{photo:dele
 function delP(id){conf("d"+id,async function(){try{await deleteDoc(doc(db,"parcels",id));toast(t("deleted")+id)}catch(e){fail(e)}})}
 async function resetDemo(){try{var b=writeBatch(db);data.forEach(function(p){b.delete(doc(db,"parcels",p.id))});seed().forEach(function(s){var i=s.id;delete s.id;b.set(doc(db,"parcels",i),s)});await b.commit();$("made").textContent="";toast(t("resetOk"))}catch(e){fail(e)}}
 async function clearAll(){try{var b=writeBatch(db);data.forEach(function(p){b.delete(doc(db,"parcels",p.id))});await b.commit();$("made").textContent="";toast(t("clearOk"))}catch(e){fail(e)}}
-function render(){$("cnt").textContent=data.length;var fq=($("flt").value||"").trim().toUpperCase(),S=t("steps"),rows=data.filter(function(p){return !fq||(p.id+p.snd+p.rcv+p.sp+p.rp).toUpperCase().indexOf(fq)>=0});
+function render(){renderHist();$("cnt").textContent=data.length;var fq=($("flt").value||"").trim().toUpperCase(),S=t("steps"),rows=data.filter(function(p){return !fq||(p.id+p.snd+p.rcv+p.sp+p.rp).toUpperCase().indexOf(fq)>=0});
 $("list").innerHTML=rows.length?rows.map(function(p){var d=cities(p),dp=pend.k==="d"+p.id;
 return'<div class="item"><b>'+esc(p.id)+' <span class="chip t-'+p.typ+'">'+t(TK[p.typ])+"</span></b>"
 +"<small>"+d[0]+" → "+d[1]+" · "+esc(p.desc)+(p.wt?" · "+p.wt+" "+t("kg"):"")+"</small>"
@@ -359,9 +349,46 @@ var k=Math.min(1,1000/Math.max(im.width,im.height));cv.width=im.width*k;cv.heigh
 var r=jsQR(x.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height);if(r&&r.data)got(r.data);else msg.textContent=t("noread")};
 im.onerror=function(){msg.textContent=t("noimg")};im.src=rd.result};rd.readAsDataURL(f);e.target.value=""});
 
-Object.assign(window,{editName,cancelName,subTab,saveName,toggleLg,go,conf,resetDemo,clearAll,setLang,tab,look,scan,closeScan,add,saveQR,advance,pick,delPhoto,delP,showQR,render,closeLbl,login,logout,zoom});
+/* ---------- tracking history + notifications (stored on this device) ---------- */
+function saveHist(){try{localStorage.setItem("pmk-hist",JSON.stringify(hist))}catch(e){}}
+function track(p,viewing){var h=null,k;for(k=0;k<hist.length;k++)if(hist[k].id===p.id){h=hist[k];break}
+var isNew=!h;if(isNew){h={id:p.id,watch:true};hist.unshift(h)}
+var changed=!isNew&&typeof h.step==="number"&&h.step!==p.step;
+if(viewing){h.ts=Date.now();h.unread=false;var j=hist.indexOf(h);if(j>0){hist.splice(j,1);hist.unshift(h)}}else if(changed){h.unread=true;h.ts=Date.now()}
+h.step=p.step;h.desc=p.desc;h.dir=p.dir;h.typ=p.typ;if(!h.ts)h.ts=Date.now();if(hist.length>20)hist.length=20;
+saveHist();renderHist();startWatchers();if(changed&&h.watch!==false)notify(p);if(p.step>=4)stopWatch(p.id)}
+function stopWatch(id){if(watchers[id]){watchers[id]();delete watchers[id]}}
+function startWatchers(){var n=0;hist.forEach(function(h){if(h.watch===false||(typeof h.step==="number"&&h.step>=4)){stopWatch(h.id);return}
+if(n>=10)return;n++;if(watchers[h.id])return;
+watchers[h.id]=onSnapshot(doc(db,"parcels",h.id),function(s){if(s.exists())track(Object.assign({id:s.id},s.data()),false)},function(){})})}
+function notify(p){var msg=t("steps")[p.step];if(document.visibilityState==="visible"){toast(t("updMsg")+p.id+" · "+msg);return}sys("PKM Transport · "+p.id,msg,p.id)}
+async function sys(ttl,body,id){if(!("Notification" in window)||Notification.permission!=="granted")return;
+var o={body:body,icon:"icon-192.png?v=2",badge:"icon-192.png?v=2",tag:id,data:{id:id}};
+try{var r=await navigator.serviceWorker.getRegistration();if(r&&r.showNotification){await r.showNotification(ttl,o);return}}catch(e){}
+try{new Notification(ttl,o)}catch(e){}}
+async function askNotif(){if(!("Notification" in window)){toast(t("notifIos"));return}
+try{await Notification.requestPermission()}catch(e){}renderHist();if(Notification.permission==="granted"){toast(t("notifIsOn"));sys("PKM Transport",t("notifTest"),"test")}}
+function histOpen(id){tab("cus");$("q").value=id;look();window.scrollTo({top:0,behavior:"smooth"})}
+function histWatch(id){hist.forEach(function(h){if(h.id===id){h.watch=h.watch===false;if(!h.watch)stopWatch(id)}});saveHist();startWatchers();renderHist()}
+function histDel(id){hist=hist.filter(function(h){return h.id!==id});stopWatch(id);saveHist();renderHist()}
+function histClear(){conf("hclr",function(){hist.forEach(function(h){stopWatch(h.id)});hist=[];saveHist();renderHist();toast(t("histCleared"))})}
+function renderHist(){var el=$("histList");if(!el)return;var S=t("steps"),fm=function(x){return new Date(x).toLocaleString(LOC[L],{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})};
+var cp=pend.k==="hclr",b=$("hClr");b.className=(hist.length?"":"hide")+(cp?" dg":"");b.innerHTML=ic("trash")+(cp?t("confirm"):t("clearH"));
+el.innerHTML=hist.length?hist.map(function(h){var d=h.dir==="PKT-BKK"?[t("pk"),t("bk")]:[t("bk"),t("pk")];
+return'<div class="hi"><button class="hmain" onclick="histOpen(\''+h.id+'\')"><b>'+esc(h.id)+'</b> <span class="chip t-'+h.typ+'">'+t(TK[h.typ]||"n")+"</span>"+(h.unread?'<span class="new">'+t("new")+"</span>":"")+"<small>"+S[h.step]+" · "+fm(h.ts)+"</small><small>"+esc(h.desc||"")+" · "+d[0]+" → "+d[1]+"</small></button>"
++(h.step<4?'<button class="hb'+(h.watch===false?" off":"")+'" aria-label="'+t("watch")+'" onclick="histWatch(\''+h.id+"')\">"+ic(h.watch===false?"belloff":"bell")+"</button>":"")
++'<button class="hb" aria-label="'+t("close")+'" onclick="histDel(\''+h.id+"')\">"+ic("x")+"</button></div>"}).join(""):'<div class="hint">'+t("histEmpty")+"</div>";
+var nr=$("notifRow"),sup="Notification" in window,ios=/iPad|iPhone|iPod/.test(navigator.userAgent),hs='class="hint" style="margin:4px 0 8px"';
+if(sup&&Notification.permission==="default")nr.innerHTML='<button class="pri" style="min-height:40px;padding:8px 14px;font-size:14px;margin:4px 0 2px" onclick="askNotif()">'+ic("bell")+t("notifOn")+"</button><div "+hs+">"+t("notifNote")+"</div>";
+else if(sup&&Notification.permission==="granted")nr.innerHTML="<div "+hs+">"+ic("bell")+t("notifIsOn")+" · "+t("notifNote")+"</div>";
+else if(sup)nr.innerHTML="<div "+hs+">"+t("notifDenied")+"</div>";
+else nr.innerHTML="<div "+hs+">"+(ios?t("notifIos"):t("notifNo"))+"</div>"}
+function initNotif(){if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.track)histOpen(e.data.track)})}
+renderHist();startWatchers();try{var tq=new URLSearchParams(location.search).get("track");if(tq){$("q").value=tq;look()}}catch(e){}}
+
+Object.assign(window,{askNotif,histOpen,histWatch,histDel,histClear,editName,cancelName,subTab,saveName,toggleLg,go,conf,resetDemo,clearAll,setLang,tab,look,scan,closeScan,add,saveQR,advance,pick,delPhoto,delP,showQR,render,closeLbl,login,logout,zoom});
 try{var re=localStorage.getItem("pmk-email");if(re)$("em").value=re;if(localStorage.getItem("pmk-rem")==="0")$("rem").checked=false}catch(e){}
-apply();render();
+apply();render();initNotif();
 </script>
 </body>
 </html>
