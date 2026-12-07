@@ -241,7 +241,7 @@ body.lock{overflow:hidden}
 <div style="margin-top:14px"><button class="pri" type="submit" style="width:100%" data-i="create"></button></div></form>
 <div id="made" class="hint"></div></div>
 <div class="card hide" id="sList"><div class="search"><input id="flt" data-ph="flt" oninput="render()" data-al="flt"><button type="button" onclick="scan('adm')"><svg class="ic"><use href="#i-scan"/></svg><span data-i="sc"></span></button></div><div id="list" style="margin-top:8px"></div>
-<div class="xp"><h2 data-i="xTitle"></h2><div class="hint" data-i="xHintP" style="margin:0 0 8px"></div>
+<div class="xp" id="xpPbox"><h2 data-i="xTitle"></h2><div class="hint" data-i="xHintP" style="margin:0 0 8px"></div>
 <input type="hidden" id="xp_pm">
 <div class="xpf">
 <div><label data-i="xMonth"></label><div class="row2"><select id="xp_pmm" aria-label="Month" onchange="xpSel('p')"></select><select id="xp_pmy" aria-label="Year" onchange="xpSel('p')"></select></div></div>
@@ -398,7 +398,7 @@ function apply(){try{hrRender();if(!$("hs_mm").options.length||$("hs_mm").datase
 document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t(e.dataset.i)});
 document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=t(e.dataset.ph)});
 document.querySelectorAll("[data-al]").forEach(function(e){e.setAttribute("aria-label",t(e.dataset.al))});
-lgUpdate();var isA=role==="admin";$("adLogin").classList.toggle("hide",!!user);$("noRole").classList.toggle("hide",!(user&&roleLoaded&&!role));$("adMain").classList.toggle("hide",!(user&&role));$("adActs").classList.toggle("hide",!isA);$("dft").classList.toggle("hide",!user);$("who").textContent=user&&role?roleShort(role,loc):"";$("hi").textContent=user&&user.displayName?t("hi")+" "+user.displayName:"";$("who").className="rolechip "+(role==="admin"?"r-admin":"r-staff")+(role?"":" hide");var hasN=!!(user&&user.displayName);$("unCard").classList.toggle("hide",!user||(hasN&&!editingName));$("bEdit").classList.toggle("hide",!hasN||editingName||!role);$("unCancel").classList.toggle("hide",!hasN);if(user&&document.activeElement!==$("un"))$("un").value=user.displayName||"";
+lgUpdate();var isA=role==="admin";$("xpPbox").classList.toggle("hide",!isA);$("adLogin").classList.toggle("hide",!!user);$("noRole").classList.toggle("hide",!(user&&roleLoaded&&!role));$("adMain").classList.toggle("hide",!(user&&role));$("adActs").classList.toggle("hide",!isA);$("dft").classList.toggle("hide",!user);$("who").textContent=user&&role?roleShort(role,loc):"";$("hi").textContent=user&&user.displayName?t("hi")+" "+user.displayName:"";$("who").className="rolechip "+(role==="admin"?"r-admin":"r-staff")+(role?"":" hide");var hasN=!!(user&&user.displayName);$("unCard").classList.toggle("hide",!user||(hasN&&!editingName));$("bEdit").classList.toggle("hide",!hasN||editingName||!role);$("unCancel").classList.toggle("hide",!hasN);if(user&&document.activeElement!==$("un"))$("un").value=user.displayName||"";
 [["bClr","clr","clear","trash"]].forEach(function(a){var b=$(a[0]);b.innerHTML=ic(a[3])+(pend.k===a[1]?t("confirm"):t(a[2]));b.className=(pend.k===a[1]?"dg":"")+(a[0]==="bRst"&&!isA?" hide":"")});renderTripFilters();xpFillSel();applySub()}
 function setLang(l){closeLg();L=l;try{localStorage.setItem("pmk-lang",l)}catch(e){}apply();render();if(curP)renderResult();if(lblP)showQR(lblP)}
 function conf(k,fn){clearTimeout(pend.t);if(pend.k===k){pend.k=null;apply();render();fn();return}pend.k=k;pend.t=setTimeout(function(){pend.k=null;apply();render()},3000);toast(t("again"));apply();render()}
@@ -623,7 +623,7 @@ function xpInit(){xpFillSel(true)}
 function xpChg(k){xpFile[k]=null;$("xp_"+k+"st").innerHTML=""}
 function xpSt(k,msg){$("xp_"+k+"st").innerHTML='<div class="hint">'+esc(msg)+"</div>"}
 function xpDT(ms){return ms?new Date(ms).toLocaleString(LOC[L],{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}):""}
-async function xpMake(k){if(!role||(k==="t"&&role!=="admin")){toast(t("noPerm"));return}var m=/^(\d{4})-(\d{2})$/.exec($("xp_"+k+"m").value);if(!m){toast(t("xPickMonth"));return}
+async function xpMake(k){if(role!=="admin"){toast(t("noPerm"));return}var m=/^(\d{4})-(\d{2})$/.exec($("xp_"+k+"m").value);if(!m){toast(t("xPickMonth"));return}
 var y=+m[1],mo=+m[2],label=new Date(y,mo-1,1).toLocaleString(LOC[L],{month:"long",year:"numeric"}),btn=$("xp_"+k+"b");btn.disabled=true;xpFile[k]=null;xpSt(k,t("xBuilding"));
 try{var r=k==="p"?await xpParcels(y,mo,label):await xpTrips(y,mo,label,k);if(!r){toast(t("xNone"));xpSt(k,t("xNone"));return}
 xpFile[k]=r;var mb=r.blob.size/1048576;
