@@ -420,7 +420,7 @@ grp=function(k,i,lab,open,act,inner){return'<button class="grp'+(open?" open":""
 h=it("home",t("home"),"closeMenu();go()",curPage==="cus");
 if(!role)h+=it("users",t("ta"),"nav('adm')",st);
 else{var pk=grp("pk","box",t("mParcels"),mOpen.pk,st&&(curSub==="add"||curSub==="list"),it("plus",t("add"),"nav('adm','add')",st&&curSub==="add")+it("list",t("mManage"),"nav('adm','list')",st&&curSub==="list",'<b class="cnt">'+data.length+"</b>")),
-inner=pk+(isA?it("truck",t("tripsTab"),"nav('adm','trips')",st&&curSub==="trips")+grp("hr","users",t("hrMenu"),mOpen.hr,st&&/^hr/.test(curSub),it("users",t("hrEmp"),"nav('adm','hrEmp')",st&&curSub==="hrEmp")+it("check",t("hrDay"),"nav('adm','hrDay')",st&&curSub==="hrDay")+it("list",t("hrSumM"),"nav('adm','hrSum')",st&&curSub==="hrSum"))+it("users",t("usersTab"),"nav('adm','users')",st&&curSub==="users"):"");
+inner=pk+(isA?it("truck",t("tripsTab"),"nav('adm','trips')",st&&curSub==="trips")+grp("hr","users",t("hrMenu"),mOpen.hr,st&&/^hr/.test(curSub),it("check",t("hrDay"),"nav('adm','hrDay')",st&&curSub==="hrDay")+it("list",t("hrSumM"),"nav('adm','hrSum')",st&&curSub==="hrSum")+it("users",t("hrEmp"),"nav('adm','hrEmp')",st&&curSub==="hrEmp"))+it("users",t("usersTab"),"nav('adm','users')",st&&curSub==="users"):"");
 h+=grp("st","users",t("ta"),mOpen.st,st,inner)}
 el.innerHTML=h}
 function closeLbl(){$("lbl").className="";lblP=null}
